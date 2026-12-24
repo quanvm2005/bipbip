@@ -54,6 +54,7 @@ h1,h2,p{margin:0}
 <symbol id="b-pause" viewBox="0 0 60 60"><rect x="12" y="8" width="14" height="44" rx="5" fill="currentColor"/><rect x="34" y="8" width="14" height="44" rx="5" fill="currentColor"/></symbol>
 <symbol id="b-next" viewBox="0 0 60 60"><path d="M8 12q0-5 5-3l26 18q4 3 0 6L13 51q-5 2-5-3z" fill="currentColor"/><rect x="42" y="8" width="11" height="44" rx="5" fill="currentColor"/></symbol>
 <symbol id="b-full" viewBox="0 0 60 60"><path d="M10 24V10h14M50 24V10H36M10 36v14h14M50 36v14H36" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="b-small" viewBox="0 0 60 60"><path d="M10 23h13V10M50 23H37V10M10 37h13v13M50 37H37v13" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="b-lock" viewBox="0 0 60 60"><path d="M18 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="currentColor" stroke-width="6"/><rect x="11" y="27" width="38" height="27" rx="7" fill="currentColor"/></symbol>
 </defs></svg>
 
@@ -136,22 +137,36 @@ h1,h2,p{margin:0}
 #stage.v iframe{width:min(100cqw,75cqh);height:100cqh}
 #msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;font-size:24px;font-weight:800;line-height:1.2;background:#0d1a33;padding:16px}
 #msg svg{width:150px;height:110px}
-.cc{grid-area:c;display:flex;justify-content:center;gap:clamp(16px,6vw,40px)}
+.cc{grid-area:c;display:flex;justify-content:center;gap:clamp(10px,3vw,32px)}
 .cc button{width:84px;height:76px;border-radius:26px;display:grid;place-items:center;color:#fff;background:#2f6bff;box-shadow:0 6px 0 #1a3fa8}
 .cc button:active{transform:translateY(5px);box-shadow:0 1px 0 #1a3fa8}
 .cc svg{width:44px}.cc #pp{width:104px;background:var(--red);box-shadow:0 6px 0 #a8221a}
 #prev svg{transform:scaleX(-1)}
+.cc #full{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #c79a12;align-content:center;gap:1px}.cc #full svg{width:32px}.cc #full span{font-size:15px;font-weight:800;line-height:1.1;white-space:nowrap}
+@media(max-width:420px){.cc button{width:76px}.cc #pp{width:88px}}
 #next5{grid-area:n;display:flex;gap:10px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
 #next5::-webkit-scrollbar{display:none}
 #next5 button{flex:none;width:clamp(130px,20vw,190px)}#next5 .pic>svg{width:30px;height:30px;padding:7px}
 @media(orientation:landscape) and (max-height:560px){
 #tv{grid-template:"t s c" minmax(0,1fr)/76px minmax(0,1fr) 84px}
 .tt{flex-direction:column;justify-content:space-between}.tt p,#next5{display:none}
-.cc{flex-direction:column;align-items:center;gap:14px}.cc button,.cc #pp{width:76px;height:76px}}
+.cc{flex-direction:column;align-items:center;gap:12px}.cc button,.cc #pp{width:76px;height:min(76px,19vh)}}
+/* phóng to: the video fills the screen, buttons float over it and fade away */
+#tv.max{display:block;padding:0;background:#000}
+#tv.max .tt,#tv.max #next5{display:none}
+#tv.max #stage{position:absolute;inset:0}
+#tv.max #stage iframe,#tv.max #stage .mock{width:100%;height:100%;border-radius:0}
+#shield{position:absolute;inset:0;z-index:2;cursor:none}
+#tv.max .cc{position:absolute;z-index:3;left:50%;bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px));transform:translateX(-50%);flex-direction:row;align-items:center;gap:14px;padding:12px 14px 18px;border-radius:34px;background:#0d1a33cc;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#tv.max.ctl .cc{opacity:1;visibility:visible}
+#tv.max .cc button{width:76px;height:68px}#tv.max .cc #pp{width:88px}
+@media(max-width:420px){#tv.max .cc{gap:8px;padding-inline:10px}#tv.max .cc button{width:70px}}
+/* phone held upright: turn a wide video sideways so it is really bigger */
+@media(orientation:portrait) and (pointer:coarse){#tv.max.wide{inset:0 auto auto 100vw;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}#tv.max.wide .cc{bottom:56px}}
 </style>
-<div class="tt"><button class="big" id="close" aria-label="Quay lại"><svg viewBox="0 0 60 60"><use href="#b-home"/></svg></button><p id="ttl"></p><button class="big" id="full" aria-label="Toàn màn hình"><svg viewBox="0 0 60 60"><use href="#b-full"/></svg></button></div>
-<div id="stage"><div id="msg" hidden></div></div>
-<div class="cc"><button id="prev" aria-label="Video trước"><svg viewBox="0 0 60 60"><use href="#b-next"/></svg></button><button id="pp" aria-label="Phát hoặc dừng"><svg viewBox="0 0 60 60"><use href="#b-pause"/></svg></button><button id="nxt" aria-label="Video tiếp theo"><svg viewBox="0 0 60 60"><use href="#b-next"/></svg></button></div>
+<div class="tt"><button class="big" id="close" aria-label="Quay lại"><svg viewBox="0 0 60 60"><use href="#b-home"/></svg></button><p id="ttl"></p></div>
+<div id="stage"><div id="msg" hidden></div><div id="shield" hidden></div></div>
+<div class="cc"><button id="prev" aria-label="Video trước"><svg viewBox="0 0 60 60"><use href="#b-next"/></svg></button><button id="pp" aria-label="Phát hoặc dừng"><svg viewBox="0 0 60 60"><use href="#b-pause"/></svg></button><button id="nxt" aria-label="Video tiếp theo"><svg viewBox="0 0 60 60"><use href="#b-next"/></svg></button><button id="full"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-full"/></svg><span>Phóng to</span></button></div>
 <div id="next5"></div>
 </section>
 
@@ -232,11 +247,11 @@ const toCat=k=>{if(!shown)y0=scrollY;say(cats().find(c=>c[0]===k)[1]);if(shown)h
 let list=[],at=0,pl=null,ready=false,frame=null,playing=false,again=0,errs=0,watch=null,want='';
 const shuffleCars=()=>[...vids('xe'),...vids('dochoixe')].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
 const icon=()=>{$('pp').querySelector('use').setAttribute('href',playing?'#b-pause':'#b-play')};
-function message(ic,t){$('msg').innerHTML=use(ic)+`<span>${esc(t)}</span>`;$('msg').hidden=false}
+function message(ic,t){$('msg').innerHTML=use(ic)+`<span>${esc(t)}</span>`;$('msg').hidden=false;wake()}
 function send(f,...a){try{if(ready&&pl&&pl[f])return pl[f](...a)}catch(e){}}
 function start(v){
   want=v.id; again=0;
-  $('stage').classList.toggle('v',!!v.v);
+  $('stage').classList.toggle('v',!!v.v); $('tv').classList.toggle('wide',!v.v); if(big())turn();
   if(ready){send('loadVideoById',v.id);return}
   if(!frame){
     frame=document.createElement('iframe'); frame.id='yt'; frame.title='Video';
@@ -282,7 +297,7 @@ function open(id){
 function shut(){
   if($('tv').hidden)return; $('tv').hidden=true; document.body.style.overflow=''; clearInterval(watch);watch=null;
   if(ready)send('stopVideo');else if(frame){frame.remove();frame=null;pl=null}
-  playing=false;icon(); if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  playing=false;icon(); if(big())zoom(false);
 }
 const go=v=>history.replaceState(null,'','#'+(cur&&shown?cur:'xem')+'/'+v.id);
 function step(d){ if(list.length<2&&d){send('seekTo',0,true);send('playVideo');return}
@@ -302,10 +317,29 @@ $('back').onclick=()=>{location.hash=''};
 $('close').onclick=()=>{location.hash=shown||''};
 $('prev').onclick=()=>step(-1); $('nxt').onclick=()=>step(1);
 $('pp').onclick=()=>{if(over())return;$('msg').hidden=true;send(playing?'pauseVideo':'playVideo')};
-if(!document.documentElement.requestFullscreen)$('full').hidden=true;
-$('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
-addEventListener('keydown',e=>{if($('tv').hidden||$('pa').open)return;
-  if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Escape')$('close').click();
+/* phóng to. YouTube's frame hides mouse moves from this page, so while the buttons are hidden
+   a clear sheet (#shield) waits for the next move or tap. It steps aside while the buttons show,
+   so YouTube's own buttons (like Skip ad) still work. */
+const T=$('tv'), big=()=>T.classList.contains('max'); let zt=0,p0=null;
+function wake(){if(!big())return;T.classList.add('ctl');$('shield').hidden=true;clearTimeout(zt);zt=setTimeout(doze,2500)}
+function doze(){
+  if(!playing||!$('msg').hidden||(matchMedia('(hover:hover)').matches&&T.querySelector('.cc button:hover'))){zt=setTimeout(doze,600);return}
+  p0=null;$('shield').hidden=false;zt=setTimeout(()=>T.classList.remove('ctl'),500);
+}
+$('shield').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(!p0){p0=[e.screenX,e.screenY];return}if(Math.hypot(e.screenX-p0[0],e.screenY-p0[1])>3)wake()});
+$('shield').addEventListener('click',wake);
+T.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.target!==$('shield'))wake()});
+T.querySelector('.cc').addEventListener('click',wake);
+function turn(){if(!document.fullscreenElement)return;try{screen.orientation.lock($('stage').classList.contains('v')?'portrait':'landscape').catch(()=>{})}catch(e){}}
+function zoom(on){
+  T.classList.toggle('max',on);$('full').querySelector('use').setAttribute('href',on?'#b-small':'#b-full');$('full').querySelector('span').textContent=on?'Thu nhỏ':'Phóng to';
+  if(on){wake();try{const p=T.requestFullscreen&&T.requestFullscreen({navigationUI:'hide'});if(p)p.then(()=>big()?turn():document.exitFullscreen()).catch(()=>{})}catch(e){}}
+  else{clearTimeout(zt);T.classList.remove('ctl');$('shield').hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+}
+$('full').onclick=()=>zoom(!big());
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&big())zoom(false)});
+addEventListener('keydown',e=>{if($('tv').hidden||$('pa').open)return;wake();
+  if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Escape'){if(big())zoom(false);else $('close').click()}else if(e.key==='f')zoom(!big());
   else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('pp').click()}});
 addEventListener('contextmenu',e=>{if(!e.target.closest('#pa'))e.preventDefault()});
 addEventListener('hashchange',route);
