@@ -55,6 +55,9 @@ h1,h2,p{margin:0}
 <symbol id="b-next" viewBox="0 0 60 60"><path d="M8 12q0-5 5-3l26 18q4 3 0 6L13 51q-5 2-5-3z" fill="currentColor"/><rect x="42" y="8" width="11" height="44" rx="5" fill="currentColor"/></symbol>
 <symbol id="b-full" viewBox="0 0 60 60"><path d="M10 24V10h14M50 24V10H36M10 36v14h14M50 36v14H36" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="b-small" viewBox="0 0 60 60"><path d="M10 23h13V10M50 23H37V10M10 37h13v13M50 37H37v13" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="b-say" viewBox="0 0 60 60"><path d="M6 23h10L31 9v42L16 37H6z" fill="currentColor"/><path d="M39 21q6 9 0 18M46 13q12 17 0 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="b-vi" viewBox="0 0 60 40"><path d="M0 0h60v40H0z" fill="#da251d"/><path d="M30 7l3.1 9.4h9.9l-8 5.8 3 9.4-8-5.8-8 5.8 3-9.4-8-5.8h9.9z" fill="#ff0"/></symbol>
+<symbol id="b-en" viewBox="0 0 60 40"><path d="M0 0h60v40H0z" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3.5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></symbol>
 <symbol id="b-lock" viewBox="0 0 60 60"><path d="M18 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="currentColor" stroke-width="6"/><rect x="11" y="27" width="38" height="27" rx="7" fill="currentColor"/></symbol>
 </defs></svg>
 
@@ -66,7 +69,13 @@ h1,h2,p{margin:0}
 #home{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) var(--r) 0 var(--l)}
 .top h1{font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1.05;color:#fff}
-.hold{position:relative;width:48px;height:48px;border-radius:50%;color:#fff;background:#1583bd;display:grid;place-items:center;overflow:hidden}
+.tr{display:flex;align-items:center;gap:10px}
+.lang{flex:none;display:flex;background:#fff;border-radius:24px;padding:4px;color:var(--ink)}
+.lang button{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 8px;border-radius:20px;font-weight:800;font-size:17px;line-height:1}
+.lang svg{width:30px;height:20px;border-radius:4px}
+.lang [aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:360px){.lang button{padding:0 8px 0 6px}.lang svg{width:24px;height:16px}}
+.hold{position:relative;flex:none;width:48px;height:48px;border-radius:50%;color:#fff;background:#1583bd;display:grid;place-items:center;overflow:hidden}
 .hold svg{width:22px;position:relative}
 .hold::before{content:"";position:absolute;inset:100% 0 0;background:var(--red)}
 .hold.on::before{inset:0;transition:inset 1.8s linear}
@@ -85,8 +94,8 @@ h1,h2,p{margin:0}
 .tile svg{width:100%;height:clamp(84px,14vw,122px)}
 .tile b{display:block;font-weight:800;font-size:clamp(20px,2.4vw,25px);line-height:1.1;padding:9px 6px 8px}
 </style>
-<div class="top"><h1>Bíp Bíp</h1><button class="hold" id="lock" aria-label="Góc bố mẹ: nhấn giữ 2 giây"><svg viewBox="0 0 60 60"><use href="#b-lock"/></svg></button></div>
-<button class="scene" id="go" aria-label="Xem xe ngay">
+<div class="top"><h1>Bíp Bíp</h1><div class="tr"><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#b-vi"/></svg>VI</button><button data-lang="en" lang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#b-en"/></svg>EN</button></div><button class="hold" id="lock" data-a="lock"><svg viewBox="0 0 60 60"><use href="#b-lock"/></svg></button></div></div>
+<button class="scene" id="go" data-a="go">
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <circle cx="700" cy="104" r="42" fill="#ffd23c"/>
 <g fill="#fff"><path d="M430 124q4-26 30-22 14-26 42-12 26-6 28 20 22 2 20 20H430q-14-2 0-6zM960 132q4-22 26-18 12-22 36-10 22-5 24 17 18 1 17 17H962q-14-2-2-6zM110 140q4-22 26-18 12-22 36-10 22-5 24 17 18 1 17 17H112q-14-2-2-6z"/></g>
@@ -97,7 +106,7 @@ h1,h2,p{margin:0}
 </svg>
 <span class="car"><svg viewBox="0 0 260 170" aria-hidden="true"><ellipse cx="130" cy="160" rx="118" ry="8" fill="#1d2433" opacity=".45"/><path d="M8 112q0-24 26-28l22-4 24-44q7-13 21-13h62q14 0 23 12l30 45q36 4 36 30v18q0 9-9 9H17q-9 0-9-9z" fill="#ff4a3a"/><path d="M8 116h244v12q0 9-9 9H17q-9 0-9-9z" fill="#c92c26"/><path d="M78 78l18-34q4-7 12-7h14v41zM136 37h24q8 0 13 7l21 34h-58z" fill="#d5f3ff"/><path d="M78 78l18-34q4-7 12-7h4L92 78zM136 37h16l-16 26z" fill="#fff"/><circle cx="240" cy="100" r="9" fill="#ffd23c"/><circle cx="60" cy="136" r="25" fill="#1d2433"/><circle cx="60" cy="136" r="11" fill="#e8edf5"/><circle cx="198" cy="136" r="25" fill="#1d2433"/><circle cx="198" cy="136" r="11" fill="#e8edf5"/><circle cx="130" cy="88" r="41" fill="#fff"/><path d="M118 68q0-6 6-3l27 19q5 4 0 8l-27 19q-6 3-6-3z" fill="#ff4a3a"/></svg></span>
 </button>
-<nav class="tiles" id="tiles" aria-label="Các mục video"></nav>
+<nav class="tiles" id="tiles" data-a="cats"></nav>
 </main>
 
 <main id="cat" hidden>
@@ -111,7 +120,11 @@ h1,h2,p{margin:0}
 .strip button{flex:none;width:76px;height:60px;border-radius:18px;background:var(--c);border:4px solid #fff;padding:4px}
 .strip button svg{width:100%;height:100%}
 .strip [aria-current]{border-color:var(--ink);box-shadow:0 0 0 3px #fff}
-#cat h2{font-size:clamp(32px,6vw,48px);font-weight:800;line-height:1.05;color:#fff;padding:6px var(--l) 12px;max-width:1240px;margin:auto}
+.ct{display:flex;align-items:center;gap:12px;padding:6px var(--r) 12px var(--l);max-width:1240px;margin:auto}
+.ct .lang{margin-left:auto}
+.say{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 #0003}.say svg{width:30px}
+.say:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+#cat h2{font-size:clamp(28px,6vw,48px);font-weight:800;line-height:1.05;color:#fff}
 #cat.ink h2{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px;max-width:1240px;margin:auto;padding:0 var(--r) 0 var(--l)}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}}
@@ -122,12 +135,12 @@ h1,h2,p{margin:0}
 .pic svg{position:absolute;right:7px;bottom:7px;width:38px;height:38px;padding:9px;border-radius:50%;background:var(--red);color:#fff}
 .vid b{font-weight:600;line-height:1.2;margin:7px 5px 9px;flex:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
-<div class="bar"><button class="big" id="back" aria-label="Về trang đầu"><svg viewBox="0 0 60 60"><use href="#b-home"/></svg></button><nav class="strip" id="strip" aria-label="Đổi mục"></nav></div>
-<h2 id="cname"></h2>
+<div class="bar"><button class="big" id="back" data-a="home"><svg viewBox="0 0 60 60"><use href="#b-home"/></svg></button><nav class="strip" id="strip" data-a="cats"></nav></div>
+<div class="ct"><h2 id="cname"></h2><button class="say" id="sayb" data-a="again"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-say"/></svg></button><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#b-vi"/></svg>VI</button><button data-lang="en" lang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#b-en"/></svg>EN</button></div></div>
 <div class="grid" id="grid"></div>
 </main>
 
-<section id="tv" hidden aria-label="Đang xem video">
+<section id="tv" hidden data-a="tv">
 <style>
 #tv{position:fixed;inset:0;z-index:20;background:#0d1a33;color:#fff;display:grid;grid-template:"t" auto "s" minmax(0,1fr) "c" auto "n" auto/minmax(0,1fr);gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 .tt{grid-area:t;display:flex;align-items:center;gap:12px}
@@ -164,9 +177,9 @@ h1,h2,p{margin:0}
 /* phone held upright: turn a wide video sideways so it is really bigger */
 @media(orientation:portrait) and (pointer:coarse){#tv.max.wide{inset:0 auto auto 100vw;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}#tv.max.wide .cc{bottom:56px}}
 </style>
-<div class="tt"><button class="big" id="close" aria-label="Quay lại"><svg viewBox="0 0 60 60"><use href="#b-home"/></svg></button><p id="ttl"></p></div>
+<div class="tt"><button class="big" id="close" data-a="back"><svg viewBox="0 0 60 60"><use href="#b-home"/></svg></button><p id="ttl"></p></div>
 <div id="stage"><div id="msg" hidden></div><div id="shield" hidden></div></div>
-<div class="cc"><button id="prev" aria-label="Video trước"><svg viewBox="0 0 60 60"><use href="#b-next"/></svg></button><button id="pp" aria-label="Phát hoặc dừng"><svg viewBox="0 0 60 60"><use href="#b-pause"/></svg></button><button id="nxt" aria-label="Video tiếp theo"><svg viewBox="0 0 60 60"><use href="#b-next"/></svg></button><button id="full"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-full"/></svg><span>Phóng to</span></button></div>
+<div class="cc"><button id="prev" data-a="prev"><svg viewBox="0 0 60 60"><use href="#b-next"/></svg></button><button id="pp" data-a="pp"><svg viewBox="0 0 60 60"><use href="#b-pause"/></svg></button><button id="nxt" data-a="next"><svg viewBox="0 0 60 60"><use href="#b-next"/></svg></button><button id="full"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-full"/></svg><span data-t="big">Phóng to</span></button></div>
 <div id="next5"></div>
 </section>
 
@@ -184,52 +197,96 @@ h1,h2,p{margin:0}
 .row span{flex:1;overflow-wrap:anywhere}#pmsg{min-height:21px;margin-top:6px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
 </style>
-<div class="hd"><h2 id="pah">Góc bố mẹ</h2><button class="btn" id="pax">Xong</button></div>
-<h3>Thời gian xem mỗi ngày</h3><div class="chips" id="lim"></div>
-<div class="hd" style="margin-top:8px"><p id="used"></p><button class="btn" id="rst">Tính lại từ 0</button></div>
-<h3>Thêm video YouTube</h3>
-<form class="f" id="addf"><input id="u" aria-label="Link YouTube" placeholder="Dán link YouTube vào đây" inputmode="url" autocomplete="off"><input id="un" aria-label="Tên video" placeholder="Tên video" autocomplete="off"><select id="uc" aria-label="Chọn mục"></select><button class="btn go">Thêm video</button></form><p id="pmsg" role="status"></p>
+<div class="hd"><h2 id="pah" data-t="pa">Góc bố mẹ</h2><button class="btn" id="pax" data-t="done">Xong</button></div>
+<h3 data-t="time">Thời gian xem mỗi ngày</h3><div class="chips" id="lim"></div>
+<div class="hd" style="margin-top:8px"><p id="used"></p><button class="btn" id="rst" data-t="reset">Tính lại từ 0</button></div>
+<h3 data-t="addh">Thêm video YouTube</h3>
+<form class="f" id="addf"><input id="u" aria-label="Link YouTube" data-p="url" inputmode="url" autocomplete="off"><input id="un" data-a="name" data-p="name" autocomplete="off"><select id="uc" data-a="pick"></select><button class="btn go" data-t="addb">Thêm video</button></form><p id="pmsg" role="status"></p>
 <div id="mine"></div>
-<h3>Mục hiện trên trang đầu</h3><div class="chips" id="shows"></div>
+<h3 data-t="shows">Mục hiện trên trang đầu</h3><div class="chips" id="shows"></div>
 <div id="recent"></div><div id="hiddenv"></div>
-<p style="margin-top:20px">Các cài đặt này chỉ lưu trên máy đang dùng.</p>
+<p style="margin-top:20px" data-t="local">Các cài đặt này chỉ lưu trên máy đang dùng.</p>
 </dialog>
 
 <script src="videos.js"></script>
+<script src="videos-en.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const use=i=>`<svg viewBox="${i[0]=='b'?'0 0 60 60':'0 0 120 100'}" aria-hidden="true"><use href="#${i}"/></svg>`;
-const CATS=[['xe','Xe chạy','#4a8cff'],['dochoixe','Xe đồ chơi','#7a4fd0'],['avengers','Avengers','#ffb81f'],['huss','Huss Huss','#2447c8'],['hoathinh','Hoạt hình','#ff7a1a'],['dochoi','Đồ chơi','#00a99a'],['brainrot','Brainrot','#8fe04a'],['meo','Mèo AI','#ff9cc4'],['canhac','Ca nhạc','#e8398a'],['khunglong','Khủng long','#2f9a3b'],['convat','Con vật','#7fd4ff'],['tau','Tàu hỏa','#7bcf6b'],['hoc','Bé học','#5a55e0'],['noel','Noel và Tết','#d32f45']];
+const CATS=[['xe','Xe chạy','#4a8cff','Cars'],['dochoixe','Xe đồ chơi','#7a4fd0','Toy cars'],['avengers','Avengers','#ffb81f','Avengers'],['huss','Huss Huss','#2447c8','Huss Huss'],['hoathinh','Hoạt hình','#ff7a1a','Cartoons'],['dochoi','Đồ chơi','#00a99a','Toys'],['brainrot','Brainrot','#8fe04a','Brainrot'],['meo','Mèo AI','#ff9cc4','Cats'],['canhac','Ca nhạc','#e8398a','Songs'],['khunglong','Khủng long','#2f9a3b','Dinosaurs'],['convat','Con vật','#7fd4ff','Animals'],['tau','Tàu hỏa','#7bcf6b','Trains'],['hoc','Bé học','#5a55e0','Learning'],['noel','Noel và Tết','#d32f45','Christmas']];
+/* every word on the page, in both languages */
+const TX={
+vi:{lock:'Góc bố mẹ: nhấn giữ 2 giây',go:'Xem xe ngay',cats:'Các mục video',home:'Về trang đầu',tv:'Đang xem video',back:'Quay lại',prev:'Video trước',next:'Video tiếp theo',pp:'Phát hoặc dừng',big:'Phóng to',small:'Thu nhỏ',again:'Nghe lại',lai:'Xem lại',
+ net:'Mất mạng rồi. Nhờ bố mẹ xem giúp nhé!',err:'Chưa xem được. Nhờ bố mẹ giúp nhé!',over:'Hết giờ xem rồi! Mình cho mắt nghỉ nhé.',
+ pa:'Góc bố mẹ',done:'Xong',time:'Thời gian xem mỗi ngày',used:'Số phút đã xem hôm nay: ',reset:'Tính lại từ 0',addh:'Thêm video YouTube',url:'Dán link YouTube vào đây',name:'Tên video',pick:'Chọn mục',addb:'Thêm video',shows:'Mục hiện trên trang đầu',local:'Các cài đặt này chỉ lưu trên máy đang dùng.',
+ lim:['15 phút','30 phút','45 phút','1 tiếng','Không giới hạn'],del:'Xóa',hide:'Ẩn đi',un:'Hiện lại',recent:'Bé vừa xem',hidden:'Video đang ẩn',bad:'Link chưa đúng. Hãy chép link từ nút Chia sẻ trên YouTube.',dup:'Video này đã có rồi.',ok:'Đã thêm vào mục ',nov:'Video mới',file:'Trang này cần được đưa lên mạng thì video mới chạy.'},
+en:{lock:'Parents: press and hold for 2 seconds',go:'Watch cars now',cats:'Video categories',home:'Home',tv:'Watching a video',back:'Go back',prev:'Previous video',next:'Next video',pp:'Play or pause',big:'Big',small:'Small',again:'Hear it again',lai:'Watch again',
+ net:'No internet. Ask a grown-up to help!',err:"This won't play. Ask a grown-up to help!",over:"Time's up! Let's rest our eyes.",
+ pa:'Parents',done:'Done',time:'Watching time each day',used:'Minutes watched today: ',reset:'Start again from 0',addh:'Add a YouTube video',url:'Paste a YouTube link here',name:'Video name',pick:'Choose a category',addb:'Add video',shows:'Categories on the home page',local:'These settings are saved on this device only.',
+ lim:['15 minutes','30 minutes','45 minutes','1 hour','No limit'],del:'Remove',hide:'Hide',un:'Show again',recent:'Just watched',hidden:'Hidden videos',bad:'That link is not right. Copy it from the Share button on YouTube.',dup:'This video is already here.',ok:'Added to ',nov:'New video',file:'Put this site online first, then the videos will play.'}};
+const t=k=>TX[S.lang][k], nm=c=>S.lang==='en'?c[3]:c[1];
 const INK=new Set(['avengers','brainrot','meo','convat','tau']);
 
 /* saved on this device only */
 const KEY='bipbip1', today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-let S={limit:0,day:today(),used:0,mine:[],hide:[],off:[],seen:[]};
+let S={lang:'vi',limit:0,day:today(),used:0,mine:[],hide:[],off:[],seen:[]};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+if(!TX[S.lang])S.lang='vi';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const roll=()=>{if(S.day!==today()){S.day=today();S.used=0;save()}};
 
-const base={}, byId={};
-for(const [k] of CATS) base[k]=(window.VIDEOS[k]||'').trim().split('\n').filter(Boolean).map(l=>{const [id,t,s,v]=l.split('|');return byId[id]={id:id.trim(),t,s:+s||0,v:!!v}});
-for(const m of S.mine) byId[m.id]=byId[m.id]||m;
+const LIST={};
+for(const [lang,src] of [['vi',window.VIDEOS],['en',window.VIDEOS_EN]]){
+  const L=LIST[lang]={base:{},own:{}};
+  for(const [k] of CATS) L.base[k]=(src[k]||'').trim().split('\n').filter(Boolean).map(l=>{const [id,t,s,v]=l.trim().split('|');return L.own[id]={id,t,k,s:+s||0,v:!!v}});
+}
+let base,byId;
+function useLang(){
+  const other=S.lang==='en'?'vi':'en'; base=LIST[S.lang].base; byId={...LIST[other].own,...LIST[S.lang].own};
+  for(const m of S.mine){m.k=m.c;byId[m.id]=byId[m.id]||m}
+}
+useLang();
 const bad=new Set();
-const vids=k=>(k==='lai'?S.seen.map(i=>byId[i]).filter(Boolean):[...S.mine.filter(m=>m.c===k),...base[k]]).filter(v=>!S.hide.includes(v.id)&&!bad.has(v.id));
-const cats=()=>[...(S.seen.length?[['lai','Xem lại','#ffd23c']]:[]),...CATS.filter(c=>!S.off.includes(c[0]))];
+const vids=k=>(k==='lai'?S.seen.filter(i=>LIST[S.lang].own[i]||S.mine.some(m=>m.id===i)).map(i=>byId[i]):[...S.mine.filter(m=>m.c===k),...base[k]]).filter(v=>!S.hide.includes(v.id)&&!bad.has(v.id));
+const cats=()=>[...(vids('lai').length?[['lai',t('lai'),'#ffd23c']]:[]),...CATS.filter(c=>!S.off.includes(c[0])).map(c=>[c[0],nm(c),c[2]])];
 const card=(v,i)=>`<button class="vid" data-v="${esc(v.id)}"><span class="pic"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" ${i>7?'loading="lazy"':''} onerror="this.style.opacity=0">${use('b-play')}</span><b>${esc(v.t)}</b></button>`;
 
-/* says the category name aloud, for a child who can't read yet */
-const say=t=>{try{const s=window.speechSynthesis,v=s.getVoices().find(v=>/^vi/i.test(v.lang));if(!v)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='vi-VN';s.speak(u)}catch(e){}};
-try{speechSynthesis.getVoices()}catch(e){}
+/* says the category name aloud in the chosen language, for a child who can't read yet */
+let voices=[]; const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+loadV(); try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}
+function say(txt){
+  try{
+    if(!voices.length)loadV();
+    const en=S.lang==='en', mine=voices.filter(v=>(en?/^en/i:/^vi/i).test(v.lang));
+    if(voices.length&&!mine.length)return;
+    const good=en?[/natural/i,/google us english/i,/samantha|ava|allison/i,/en[-_]us/i]:[/natural/i,/google/i];
+    const v=good.map(g=>mine.find(v=>g.test(v.name+' '+v.lang))).find(Boolean)||mine[0];
+    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(txt); if(v)u.voice=v; u.lang=v?v.lang:en?'en-US':'vi-VN'; u.rate=en?.8:.95; speechSynthesis.speak(u);
+  }catch(e){}
+}
 
 function drawHome(){$('tiles').innerHTML=cats().map(([k,n,c])=>`<button class="tile" data-c="${k}" style="--c:${c}"><span>${use('i-'+k)}</span><b>${n}</b></button>`).join('')}
 let cur=null,y0=0;
 function drawCat(k){
-  const c=cats().find(c=>c[0]===k); if(!c){location.replace('#');return}
+  const c=cats().find(c=>c[0]===k); if(!c){location.hash='';return}
   cur=k; $('cat').style.setProperty('--c',c[2]); $('cat').classList.toggle('ink',INK.has(k)||k==='lai'); $('cname').textContent=c[1];
   $('strip').innerHTML=cats().map(([i,n,h])=>`<button data-c="${i}" aria-label="${n}" style="--c:${h}" ${i===k?'aria-current="true"':''}>${use('i-'+i)}</button>`).join('');
   $('grid').innerHTML=vids(k).map(card).join('');
   const a=$('strip').querySelector('[aria-current]'); $('strip').scrollLeft=a.offsetLeft-$('strip').clientWidth/2;
+}
+/* language switch */
+function words(){
+  document.documentElement.lang=S.lang;
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
+  for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',t(e.dataset.a));
+  for(const e of document.querySelectorAll('[data-p]'))e.placeholder=t(e.dataset.p);
+  for(const e of document.querySelectorAll('[data-lang]'))e.setAttribute('aria-pressed',e.dataset.lang===S.lang);
+}
+function setLang(l){
+  if(l===S.lang)return; S.lang=l; save(); useLang(); words(); list=[];
+  if(frame){frame.remove();frame=null;pl=null;ready=false}
+  if(shown){if(cats().some(c=>c[0]===shown)){drawCat(shown);say($('cname').textContent)}else location.hash=''}else{drawHome();say(l==='en'?'English':'Tiếng Việt')}
 }
 /* the address decides the screen, so the phone's Back button works */
 let shown='';
@@ -261,7 +318,7 @@ function start(v){
     $('stage').prepend(frame);
   }
   const o=/^http/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):'';
-  frame.src=`https://www.youtube-nocookie.com/embed/${v.id}?enablejsapi=1&autoplay=1&playsinline=1&rel=0&fs=0&iv_load_policy=3&hl=vi${o}`;
+  frame.src=`https://www.youtube-nocookie.com/embed/${v.id}?enablejsapi=1&autoplay=1&playsinline=1&rel=0&fs=0&iv_load_policy=3&hl=${S.lang}${o}`;
   hook();
 }
 function hook(){
@@ -276,8 +333,8 @@ function hook(){
     },
     onError(){
       const v=list[at]; if(!v||$('tv').hidden)return;
-      if(navigator.onLine===false){message('i-tau','Mất mạng rồi. Nhờ bố mẹ xem giúp nhé!');return}
-      if(++errs>4){message('i-tau','Chưa xem được. Nhờ bố mẹ giúp nhé!');return}
+      if(navigator.onLine===false){message('i-tau',t('net'));return}
+      if(++errs>4){message('i-tau',t('err'));return}
       bad.add(v.id);step(1);
     }}});
 }
@@ -303,16 +360,18 @@ const go=v=>history.replaceState(null,'','#'+(cur&&shown?cur:'xem')+'/'+v.id);
 function step(d){ if(list.length<2&&d){send('seekTo',0,true);send('playVideo');return}
   let n=at,t=0;do{n=(n+d+list.length)%list.length;t++}while(bad.has(list[n].id)&&t<list.length); const v=list[n];go(v);open(v.id)}
 const over=()=>{roll();return S.limit>0&&S.used>=S.limit*60};
-function stopTime(){playing=false;icon();send('pauseVideo');if(!ready&&frame){frame.remove();frame=null;pl=null}message('i-meo','Hết giờ xem rồi! Mình cho mắt nghỉ nhé.')}
+function stopTime(){playing=false;icon();send('pauseVideo');if(!ready&&frame){frame.remove();frame=null;pl=null}message('i-meo',t('over'))}
 function tick(){if(!playing)return;roll();S.used+=5;save();if(over())stopTime()}
 function play(id,l){list=l;location.hash=(shown||'xem')+'/'+id}
 
 document.addEventListener('click',e=>{
-  const c=e.target.closest('[data-c]'),v=e.target.closest('[data-v]');
+  const l=e.target.closest('[data-lang]'),c=e.target.closest('[data-c]'),v=e.target.closest('[data-v]');
+  if(l)return setLang(l.dataset.lang);
   if(c)toCat(c.dataset.c);
   else if(v){if(v.closest('#next5')){const x=list.find(q=>q.id===v.dataset.v);go(x);open(x.id)}else play(v.dataset.v,vids(cur))}
 });
 $('go').onclick=()=>{y0=scrollY;const l=shuffleCars();if(l.length)play(l[0].id,l)};
+$('sayb').onclick=()=>say($('cname').textContent);
 $('back').onclick=()=>{location.hash=''};
 $('close').onclick=()=>{location.hash=shown||''};
 $('prev').onclick=()=>step(-1); $('nxt').onclick=()=>step(1);
@@ -332,7 +391,7 @@ T.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.target!==$('s
 T.querySelector('.cc').addEventListener('click',wake);
 function turn(){if(!document.fullscreenElement)return;try{screen.orientation.lock($('stage').classList.contains('v')?'portrait':'landscape').catch(()=>{})}catch(e){}}
 function zoom(on){
-  T.classList.toggle('max',on);$('full').querySelector('use').setAttribute('href',on?'#b-small':'#b-full');$('full').querySelector('span').textContent=on?'Thu nhỏ':'Phóng to';
+  T.classList.toggle('max',on);$('full').querySelector('use').setAttribute('href',on?'#b-small':'#b-full');{const l=$('full').querySelector('span');l.dataset.t=on?'small':'big';l.textContent=t(l.dataset.t)}
   if(on){wake();try{const p=T.requestFullscreen&&T.requestFullscreen({navigationUI:'hide'});if(p)p.then(()=>big()?turn():document.exitFullscreen()).catch(()=>{})}catch(e){}}
   else{clearTimeout(zt);T.classList.remove('ctl');$('shield').hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 }
@@ -352,15 +411,15 @@ L.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefau
 const row=(v,b,a)=>`<div class="row"><span>${esc(v.t)}</span><button class="btn" data-${a}="${esc(v.id)}">${b}</button></div>`;
 function drawPa(){
   roll();
-  $('lim').innerHTML=[[15,'15 phút'],[30,'30 phút'],[45,'45 phút'],[60,'1 tiếng'],[0,'Không giới hạn']].map(([n,t])=>`<button aria-pressed="${S.limit===n}" data-lim="${n}">${t}</button>`).join('');
-  $('used').textContent=`Hôm nay đã xem ${Math.floor(S.used/60)} phút.`;
-  $('shows').innerHTML=CATS.map(([k,n])=>`<button aria-pressed="${!S.off.includes(k)}" data-off="${k}">${n}</button>`).join('');
-  const sel=$('uc').value; $('uc').innerHTML=CATS.map(([k,n])=>`<option value="${k}">${n}</option>`).join(''); if(sel)$('uc').value=sel;
-  $('mine').innerHTML=S.mine.map(v=>row(v,'Xóa','del')).join('');
+  $('lim').innerHTML=[15,30,45,60,0].map((n,i)=>`<button aria-pressed="${S.limit===n}" data-lim="${n}">${t('lim')[i]}</button>`).join('');
+  $('used').textContent=t('used')+Math.floor(S.used/60);
+  $('shows').innerHTML=CATS.map(c=>`<button aria-pressed="${!S.off.includes(c[0])}" data-off="${c[0]}">${nm(c)}</button>`).join('');
+  const sel=$('uc').value; $('uc').innerHTML=CATS.map(c=>`<option value="${c[0]}">${nm(c)}</option>`).join(''); if(sel)$('uc').value=sel;
+  $('mine').innerHTML=S.mine.map(v=>row(v,t('del'),'del')).join('');
   const r=S.seen.map(i=>byId[i]).filter(v=>v&&!S.hide.includes(v.id)).slice(0,8);
-  $('recent').innerHTML=r.length?'<h3>Bé vừa xem</h3>'+r.map(v=>row(v,'Ẩn đi','hide')).join(''):'';
+  $('recent').innerHTML=r.length?`<h3>${t('recent')}</h3>`+r.map(v=>row(v,t('hide'),'hide')).join(''):'';
   const h=S.hide.map(i=>byId[i]).filter(Boolean);
-  $('hiddenv').innerHTML=h.length?'<h3>Video đang ẩn</h3>'+h.map(v=>row(v,'Hiện lại','un')).join(''):'';
+  $('hiddenv').innerHTML=h.length?`<h3>${t('hidden')}</h3>`+h.map(v=>row(v,t('un'),'un')).join(''):'';
 }
 $('pa').addEventListener('click',e=>{
   const d=e.target.closest('button')?.dataset; if(!d)return;
@@ -374,15 +433,15 @@ $('pa').addEventListener('click',e=>{
 $('rst').onclick=()=>{S.used=0;save();drawPa()};
 $('addf').onsubmit=e=>{e.preventDefault();
   const m=$('u').value.trim().match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/|^)([\w-]{11})(?![\w-])/);
-  if(!m){$('pmsg').textContent='Link chưa đúng. Hãy chép link từ nút Chia sẻ trên YouTube.';return}
-  const id=m[1],c=$('uc').value; if(S.mine.some(x=>x.id===id)||base[c].some(x=>x.id===id)){$('pmsg').textContent='Video này đã có rồi.';return}
-  const v={id,t:$('un').value.trim()||'Video mới',s:0,v:/shorts\//.test($('u').value),c}; S.mine=[v,...S.mine]; S.hide=S.hide.filter(x=>x!==id); byId[id]=byId[id]||v; save(); $('u').value=$('un').value=''; drawPa();
-  $('pmsg').textContent='Đã thêm vào mục '+CATS.find(x=>x[0]===c)[1]+'.'};
+  if(!m){$('pmsg').textContent=t('bad');return}
+  const id=m[1],c=$('uc').value; if(S.mine.some(x=>x.id===id)||base[c].some(x=>x.id===id)){$('pmsg').textContent=t('dup');return}
+  const v={id,t:$('un').value.trim()||t('nov'),s:0,k:c,v:/shorts\//.test($('u').value),c}; S.mine=[v,...S.mine]; S.hide=S.hide.filter(x=>x!==id); byId[id]=byId[id]||v; save(); $('u').value=$('un').value=''; drawPa();
+  $('pmsg').textContent=t('ok')+nm(CATS.find(x=>x[0]===c))+'.'};
 $('pax').onclick=()=>$('pa').close();
 $('pa').addEventListener('close',drawHome);
 
-if(location.protocol==='file:'){$('note').hidden=false;$('note').textContent='Trang này cần được đưa lên mạng thì video mới chạy. Xem file HUONG-DAN.txt.'}
-route();
+if(location.protocol==='file:'){$('note').hidden=false;$('note').textContent=t('file')}
+words(); route();
 }
 </script>
 </body>
