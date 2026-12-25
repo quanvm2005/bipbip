@@ -272,7 +272,7 @@ function hook(){
     onStateChange(e){
       playing=e.data===1||e.data===3;icon();
       if(e.data===1){errs=0;if(over())return stopTime()}
-      if(e.data===0&&!$('tv').hidden){const v=list[at];if(v&&v.s&&v.s<40&&again<2){again++;send('seekTo',0,true);send('playVideo')}else step(1)}
+      if(e.data===0&&!$('tv').hidden){const v=list[at];if(v&&v.s&&v.s<20&&again<2){again++;send('seekTo',0,true);send('playVideo')}else step(1)}
     },
     onError(){
       const v=list[at]; if(!v||$('tv').hidden)return;

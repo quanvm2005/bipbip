@@ -120,24 +120,69 @@ _vaC2DlxP3s|Lego Avengers ở sân bay|153
 irVNGjRFZGk|Avengers: Doomsday, trailer tiếng Anh|146
 Grd_L0JjeOk|Thor và Steve trong Doomsday|47`,
 huss: `
-Hov5MZMNClQ|Huss Huss Huss 360 độ|72
-sVpcPGU2fW8|Huss Huss: Đội nào thắng?|10|v
-iCrBmMS3kZw|Huss Huss: Đội 1 hay đội 2?|10|v
-njsjIaINglc|Huss Huss Meow: Mèo Huss|72
-TNTBael5ANM|Nhảy Huss Huss|11|v
-yk_PXR4eIv4|Huss Huss: Điệu nhảy nào thắng?|11|v
-oc7POiAz_LM|Huss Huss: Giữ sách trên đầu|10|v
-ie4xDEbvYLs|Huss Huss: Dễ hay khó?|17|v
-5ySpomxL4Fo|Huss Huss Huss AI|66|v
-8yKohRBJGJk|Huss Huss Funk|18
-VAMLfddk7E0|Điệu nhảy Huss Huss|13|v
-FYDrNPRbFCQ|Cùng nhảy Huss Huss|17|v
-xKSaDoXWTM4|Huss Huss Subway Surfers|5|v
--Q7MetE9_sM|Huss Huss Lego|5|v
-4YYs7efBBiw|Lego hít đất Huss Huss|6|v
-XabIu_skXKs|Huss Huss xếp Lego|6|v
-itQm4HuOquk|Vẽ nhanh Huss Huss|27|v
-NaCbCoZUPsc|Huss Huss hoạt hình|11|v`,
+ZlXLqKaS4C4|Ở thị trấn này... Huss Huss Huss|153|v
+-Ydg2Tn8vrI|Ai cũng có khủng long, trừ tôi|69|v
+pn2ZJ2H6E5U|Ô tô tự chọn chủ nhân|174|v
+PPWB-VH9nyY|Huss Huss Huss bản gốc|18
+gq79b1U0aew|Ô tô chạy bằng Huss|33|v
+rKgWAd-epuQ|Càng Huss càng cao|60|v
+k3tobJTa42o|Ai cười sẽ bay lên|118|v
+IOr3HZhvGos|Ai vui quá là bay lên|140|v
+u-v0bRLQ7to|Ăn rau là cao thêm|61|v
+TtrTukZKLlw|Nấc cụt là kêu tiếng con vật|55|v
+TNZCZ5re270|Ăn gì hóa nấy|64|v
+nrkjc_9Y6uA|Ngủ ngáy, giấc mơ hiện lên trần nhà|63|v
+jOzOCxB1sIw|Thú cưng biết nói|59|v
+4PWcuoxt3K4|Ô tô chọn bạn|77|v
+Hoba4sc_Mn4|Ai cũng là ô tô, trừ tôi|139|v
+E0838wlclxA|Diều đứt dây là bay cả người|90|v
+Yd4WLQzHi1g|Ai khóc là trời đổ mưa|65|v
+IDpOcaPqZIE|Quần áo tự đi dạo|69|v
+lDk5FOB_hr0|Đồ thất lạc mọc chân tay|139|v
+heUFlhQJgpY|Tóc bố mẹ thành tổ chim|107|v
+lt72zig-9UM|Ai giận tóc cũng bốc lửa|116|v
+EJZMwucezdI|Mâm cơm bỏ chạy|103|v
+zuscKK_s7j4|Bố bị gói thành hộp quà|116|v
+YxOEvubgx8c|Bố hết pin|104|v
+-12uwgODDDU|Mẹ nằm gọn trong túi áo|120|v
+7HPPpKTlVuY|Gấp nhà vào vali|162|v
+Qj2F3dEe5Z4|Ai cũng có robot làm hộ|113|v
+9ry2GZMs5Bs|Cãi nhau là mây đen kéo tới|112|v
+VwR_Bfta5-A|Nói dối là mũi phát nhạc|161|v
+CAS8YYMNE6s|Nói dối là bay lên trời|35|v
+baIHDwqn8vg|Được khen là bay lên|69|v
+WfVwkbwN01w|Vì sao tôi tên là Tí?|129|v
+7CnPB61pvi4|Ai ngáp to nhất được làm vua|96|v
+BqFVMDTzKOM|Thị trấn trên bập bênh|137|v
+MV6Ecri5jog|Cả làng sống trong ấm trà|78|v
+8xgUvgD2ziM|Ai cũng nuôi chó mèo, trừ tôi|70|v
+-vjIZomGlT0|Dùng phép thuật là hóa cóc|174|v
+5aPIBQaPlec|Cuộc thi làm bánh to nhất|44|v
+oPPjdsK-n0g|Mẹ thành người tuyết|114|v
+vlOHhqqVeys|Người tuyết giống người nặn|57|v
+ENPkOJwpOr0|Đèn Noel sáng khi cả nhà cười|64|v
+gAnPunj7reQ|Chiếc tất đêm Noel|64|v
+8Rd0Vr62ToY|Xe tuần lộc|113|v
+UGqBNOgJANs|Tàu Giáng sinh khổng lồ|122|v
+rzJX8BK_K6g|Tàu nhỏ chở đồ chơi về nhà|42|v
+AiU4Kus200M|Đồ chơi sống dậy|56|v
+K_Q9hXNoZK0|Cưỡi khủng long đi học|30|v
+X5rk-UcGrmI|Ai cũng có khủng long, tôi có hamster|68|v
+5Q6Ym-mHRXI|Ai cũng được bế, trừ tôi|35|v
+yYNyMj59Omc|Hắt hơi là nảy lên trời|164|v
+aSZAhXtVDJM|Huss là đầu to ra|56|v
+yoR8gm0hfAg|Huss là bay lên|43|v
+yaBVXbagk2A|Ai cũng khổng lồ, trừ tôi|26|v
+lOOkZF-wsYI|Ai cũng là siêu anh hùng, trừ tôi|38|v
+VV_ERC00SQk|Ai cũng đi lùi, trừ tôi|59|v
+RHY90nm2Src|Con trai tôi tập bóng Huss Huss|84|v
+n2RvQfTaQkw|Huss Huss 3D|27|v
+sDHCNLbC0gU|Huss làm người tuyết sống dậy|37|v
+MXXzBj8-Tt4|Người tuyết của tôi|28|v
+Bq-1htrFmuc|Ông già Noel thích Huss|43|v
+UMI6rof0S1s|Huss lớn lên khi tuyết rơi|24|v
+wlq83Uxll00|Huss to quá, không vào được nhà|27|v
+XaHmxgU_udU|Gói quà Noel|35|v`,
 meo: `
 ORxT5NqphR8|Cả nhà mèo làm bánh|96
 MQmlsreGn6g|Mèo vàng nấu ăn|297
