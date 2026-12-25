@@ -253,16 +253,16 @@ const cats=()=>[...(vids('lai').length?[['lai',t('lai'),'#ffd23c']]:[]),...CATS.
 const card=(v,i)=>`<button class="vid" data-v="${esc(v.id)}"><span class="pic"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" ${i>7?'loading="lazy"':''} onerror="this.style.opacity=0">${use('b-play')}</span><b>${esc(v.t)}</b></button>`;
 
 /* says the category name aloud in the chosen language, for a child who can't read yet */
-let voices=[]; const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+let voices=[],talk=null; const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
 loadV(); try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}
 function say(txt){
   try{
     if(!voices.length)loadV();
     const en=S.lang==='en', mine=voices.filter(v=>(en?/^en/i:/^vi/i).test(v.lang));
     if(voices.length&&!mine.length)return;
-    const good=en?[/natural/i,/google us english/i,/samantha|ava|allison/i,/en[-_]us/i]:[/natural/i,/google/i];
+    const good=en?[/(aria|jenny|ava|ana).*natural.*en-us/i,/natural.*en-us/i,/google us english/i,/samantha|allison|zira/i,/en[-_]us/i]:[/natural/i,/google/i];
     const v=good.map(g=>mine.find(v=>g.test(v.name+' '+v.lang))).find(Boolean)||mine[0];
-    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(txt); if(v)u.voice=v; u.lang=v?v.lang:en?'en-US':'vi-VN'; u.rate=en?.8:.95; speechSynthesis.speak(u);
+    speechSynthesis.cancel(); const u=talk=new SpeechSynthesisUtterance(txt); if(v)u.voice=v; u.lang=v?v.lang:en?'en-US':'vi-VN'; u.rate=en?.8:.95; speechSynthesis.speak(u);
   }catch(e){}
 }
 
