@@ -58,6 +58,9 @@ h1,h2,p{margin:0}
 <symbol id="b-say" viewBox="0 0 60 60"><path d="M6 23h10L31 9v42L16 37H6z" fill="currentColor"/><path d="M39 21q6 9 0 18M46 13q12 17 0 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
 <symbol id="b-vi" viewBox="0 0 60 40"><path d="M0 0h60v40H0z" fill="#da251d"/><path d="M30 7l3.1 9.4h9.9l-8 5.8 3 9.4-8-5.8-8 5.8 3-9.4-8-5.8h9.9z" fill="#ff0"/></symbol>
 <symbol id="b-en" viewBox="0 0 60 40"><path d="M0 0h60v40H0z" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3.5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></symbol>
+<symbol id="b-open" viewBox="0 0 60 60"><path d="M18 28V17a11 11 0 0 1 21-5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="11" y="27" width="38" height="27" rx="7" fill="currentColor"/></symbol>
+<symbol id="b-back" viewBox="0 0 60 60"><path d="M27 10L8 30l19 20M10 30h42" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="b-gear" viewBox="0 0 60 60"><g fill="currentColor"><path d="M26 4h8v12h-8zM26 44h8v12h-8zM4 26h12v8H4zM44 26h12v8H44z"/><path d="M26 4h8v12h-8zM26 44h8v12h-8zM4 26h12v8H4zM44 26h12v8H44z" transform="rotate(45 30 30)"/></g><circle cx="30" cy="30" r="13" fill="none" stroke="currentColor" stroke-width="10"/></symbol>
 <symbol id="b-lock" viewBox="0 0 60 60"><path d="M18 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="currentColor" stroke-width="6"/><rect x="11" y="27" width="38" height="27" rx="7" fill="currentColor"/></symbol>
 </defs></svg>
 
@@ -74,11 +77,18 @@ h1,h2,p{margin:0}
 .lang button{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 8px;border-radius:20px;font-weight:800;font-size:17px;line-height:1}
 .lang svg{width:30px;height:20px;border-radius:4px}
 .lang [aria-pressed=true]{background:var(--ink);color:#fff}
-@media(max-width:360px){.lang button{padding:0 8px 0 6px}.lang svg{width:24px;height:16px}}
+@media(max-width:420px){.top h1{font-size:28px}.tr{gap:7px}.ct{gap:8px}.lang button{padding:0 8px 0 6px;gap:4px;font-size:16px}.lang svg{width:24px;height:16px}.hold,.say{width:46px;height:46px}}
+@media(max-width:360px){.lang button{padding:0 6px}.lang svg{display:none}}
 .hold{position:relative;flex:none;width:48px;height:48px;border-radius:50%;color:#fff;background:#1583bd;display:grid;place-items:center;overflow:hidden}
 .hold svg{width:22px;position:relative}
+.hold.lk{background:#fff;color:var(--ink)}
+.locked .hold.lk{background:var(--ink);color:var(--sun)}
+.locked .lang,.locked .gear{display:none}
+.l-cat #back,.l-cat .strip,.l-cat #tohome,.l-tv #close,.l-tv #tohome{display:none}
+.locked,.locked body{overscroll-behavior:none}
+#toast{position:fixed;z-index:60;left:50%;top:max(84px,calc(env(safe-area-inset-top) + 76px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;border:3px solid #fff;border-radius:20px;padding:10px 18px;font-size:18px;font-weight:800;line-height:1.2;text-align:center;pointer-events:none}
 .hold::before{content:"";position:absolute;inset:100% 0 0;background:var(--red)}
-.hold.on::before{inset:0;transition:inset 1.8s linear}
+.hold.on::before{inset:0;transition:inset 1.8s linear}.lk.on::before{transition-duration:2.8s}
 .scene{display:block;width:100%;position:relative;height:clamp(190px,34vh,330px);text-align:center}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(-80px 0 0)}
 .top{position:relative;z-index:1}
@@ -94,7 +104,7 @@ h1,h2,p{margin:0}
 .tile svg{width:100%;height:clamp(84px,14vw,122px)}
 .tile b{display:block;font-weight:800;font-size:clamp(20px,2.4vw,25px);line-height:1.1;padding:9px 6px 8px}
 </style>
-<div class="top"><h1>Bíp Bíp</h1><div class="tr"><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#b-vi"/></svg>VI</button><button data-lang="en" lang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#b-en"/></svg>EN</button></div><button class="hold" id="lock" data-a="lock"><svg viewBox="0 0 60 60"><use href="#b-lock"/></svg></button></div></div>
+<div class="top"><h1>Bíp Bíp</h1><div class="tr"><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#b-vi"/></svg>VI</button><button data-lang="en" lang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#b-en"/></svg>EN</button></div><button class="hold gear" id="gear" data-a="gear"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-gear"/></svg></button><button class="hold lk" data-lk data-a="lock"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-open"/></svg></button></div></div>
 <button class="scene" id="go" data-a="go">
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <circle cx="700" cy="104" r="42" fill="#ffd23c"/>
@@ -115,8 +125,9 @@ h1,h2,p{margin:0}
 .bar{position:sticky;top:0;z-index:5;background:var(--c);display:flex;gap:12px;align-items:center;padding:max(10px,env(safe-area-inset-top)) 0 10px var(--l)}
 .big{flex:none;width:68px;height:68px;border-radius:22px;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 5px 0 #0003}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}.big svg{width:40px}
-.strip{display:flex;gap:10px;overflow-x:auto;padding:4px var(--r) 8px 2px;scrollbar-width:none}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 8px 2px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
+.strip{flex:1}.bar .lk{margin:0 var(--r) 0 auto;box-shadow:0 4px 0 #0003}
 .strip button{flex:none;width:76px;height:60px;border-radius:18px;background:var(--c);border:4px solid #fff;padding:4px}
 .strip button svg{width:100%;height:100%}
 .strip [aria-current]{border-color:var(--ink);box-shadow:0 0 0 3px #fff}
@@ -135,7 +146,7 @@ h1,h2,p{margin:0}
 .pic svg{position:absolute;right:7px;bottom:7px;width:38px;height:38px;padding:9px;border-radius:50%;background:var(--red);color:#fff}
 .vid b{font-weight:600;line-height:1.2;margin:7px 5px 9px;flex:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
-<div class="bar"><button class="big" id="back" data-a="home"><svg viewBox="0 0 60 60"><use href="#b-home"/></svg></button><nav class="strip" id="strip" data-a="cats"></nav></div>
+<div class="bar"><button class="big" id="back" data-a="home"><svg viewBox="0 0 60 60"><use href="#b-home"/></svg></button><nav class="strip" id="strip" data-a="cats"></nav><button class="hold lk" data-lk data-a="lock"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-open"/></svg></button></div>
 <div class="ct"><h2 id="cname"></h2><button class="say" id="sayb" data-a="again"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-say"/></svg></button><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#b-vi"/></svg>VI</button><button data-lang="en" lang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#b-en"/></svg>EN</button></div></div>
 <div class="grid" id="grid"></div>
 </main>
@@ -144,6 +155,7 @@ h1,h2,p{margin:0}
 <style>
 #tv{position:fixed;inset:0;z-index:20;background:#0d1a33;color:#fff;display:grid;grid-template:"t" auto "s" minmax(0,1fr) "c" auto "n" auto/minmax(0,1fr);gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 .tt{grid-area:t;display:flex;align-items:center;gap:12px}
+.tt .big{width:60px;height:60px;border-radius:20px}.tt .big svg{width:34px}
 .tt p{flex:1;font-size:20px;font-weight:800;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #stage{grid-area:s;position:relative;display:grid;place-items:center;container-type:size}
 #stage iframe{border:0;border-radius:14px;background:#000;width:min(100cqw,177.78cqh);height:min(100cqh,56.25cqw)}
@@ -162,11 +174,13 @@ h1,h2,p{margin:0}
 #next5 button{flex:none;width:clamp(130px,20vw,190px)}#next5 .pic>svg{width:30px;height:30px;padding:7px}
 @media(orientation:landscape) and (max-height:560px){
 #tv{grid-template:"t s c" minmax(0,1fr)/76px minmax(0,1fr) 84px}
-.tt{flex-direction:column;justify-content:space-between}.tt p,#next5{display:none}
+.tt{flex-direction:column;justify-content:flex-start}.tt .lk{margin-top:auto}.tt p,#next5{display:none}
 .cc{flex-direction:column;align-items:center;gap:12px}.cc button,.cc #pp{width:76px;height:min(76px,19vh)}}
 /* phóng to: the video fills the screen, buttons float over it and fade away */
 #tv.max{display:block;padding:0;background:#000}
-#tv.max .tt,#tv.max #next5{display:none}
+#tv.max .tt>:not(.lk),#tv.max #next5{display:none}
+#tv.max .tt{display:block;position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#tv.max.ctl .tt{opacity:1;visibility:visible}
 #tv.max #stage{position:absolute;inset:0}
 #tv.max #stage iframe,#tv.max #stage .mock{width:100%;height:100%;border-radius:0}
 #shield{position:absolute;inset:0;z-index:2;cursor:none}
@@ -177,11 +191,26 @@ h1,h2,p{margin:0}
 /* phone held upright: turn a wide video sideways so it is really bigger */
 @media(orientation:portrait) and (pointer:coarse){#tv.max.wide{inset:0 auto auto 100vw;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}#tv.max.wide .cc{bottom:56px}}
 </style>
-<div class="tt"><button class="big" id="close" data-a="back"><svg viewBox="0 0 60 60"><use href="#b-home"/></svg></button><p id="ttl"></p></div>
+<div class="tt"><button class="big" id="close" data-a="back"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-back"/></svg></button><button class="big" id="tohome" data-a="home"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-home"/></svg></button><p id="ttl"></p><button class="hold lk" data-lk data-a="lock"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-open"/></svg></button></div>
 <div id="stage"><div id="msg" hidden></div><div id="shield" hidden></div></div>
 <div class="cc"><button id="prev" data-a="prev"><svg viewBox="0 0 60 60"><use href="#b-next"/></svg></button><button id="pp" data-a="pp"><svg viewBox="0 0 60 60"><use href="#b-pause"/></svg></button><button id="nxt" data-a="next"><svg viewBox="0 0 60 60"><use href="#b-next"/></svg></button><button id="full"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#b-full"/></svg><span data-t="big">Phóng to</span></button></div>
 <div id="next5"></div>
 </section>
+
+<dialog id="ph" class="dlg" aria-labelledby="phh">
+<style>
+#ph{width:min(520px,calc(100vw - 24px));max-height:90vh;border:0;border-radius:24px;padding:20px;color:var(--ink);background:#fff;overflow-y:auto;font-size:17px;line-height:1.4}
+#ph::backdrop{background:#0d1a33cc}
+#ph h2{font-size:30px;font-weight:800;line-height:1.05;margin-bottom:8px}#ph h3{font-size:20px;font-weight:800;margin:16px 0 4px}
+#ph ol{margin:0;padding-left:1.3em}#ph li{margin:4px 0}
+#ph .chips{margin-top:14px}#ph .chips button{min-height:44px;padding:8px 18px;border-radius:14px;background:#e6eef8}
+#ph .chips [aria-pressed=true]{background:var(--ink);color:#fff}
+#phx{display:block;width:100%;min-height:56px;margin-top:18px;border-radius:18px;background:var(--red);color:#fff;font-size:20px;font-weight:800}
+</style>
+<h2 id="phh" data-t="phh"></h2><p data-t="php"></p>
+<div class="chips"><button data-ph="ios">iPhone, iPad</button><button data-ph="and">Android</button></div>
+<div id="phs"></div><button id="phx" data-t="phx"></button>
+</dialog>
 
 <dialog id="pa" aria-labelledby="pah">
 <style>
@@ -200,6 +229,7 @@ h1,h2,p{margin:0}
 <div class="hd"><h2 id="pah" data-t="pa">Góc bố mẹ</h2><button class="btn" id="pax" data-t="done">Xong</button></div>
 <h3 data-t="time">Thời gian xem mỗi ngày</h3><div class="chips" id="lim"></div>
 <div class="hd" style="margin-top:8px"><p id="used"></p><button class="btn" id="rst" data-t="reset">Tính lại từ 0</button></div>
+<div class="hd" style="margin-top:22px"><h3 style="margin:0" data-t="phh"></h3><button class="btn" id="phb" data-t="see"></button></div>
 <h3 data-t="addh">Thêm video YouTube</h3>
 <form class="f" id="addf"><input id="u" aria-label="Link YouTube" data-p="url" inputmode="url" autocomplete="off"><input id="un" data-a="name" data-p="name" autocomplete="off"><select id="uc" data-a="pick"></select><button class="btn go" data-t="addb">Thêm video</button></form><p id="pmsg" role="status"></p>
 <div id="mine"></div>
@@ -217,11 +247,17 @@ const use=i=>`<svg viewBox="${i[0]=='b'?'0 0 60 60':'0 0 120 100'}" aria-hidden=
 const CATS=[['xe','Xe chạy','#4a8cff','Cars'],['dochoixe','Xe đồ chơi','#7a4fd0','Toy cars'],['avengers','Avengers','#ffb81f','Avengers'],['huss','Huss Huss','#2447c8','Huss Huss'],['hoathinh','Hoạt hình','#ff7a1a','Cartoons'],['dochoi','Đồ chơi','#00a99a','Toys'],['brainrot','Brainrot','#8fe04a','Brainrot'],['meo','Mèo AI','#ff9cc4','Cats'],['canhac','Ca nhạc','#e8398a','Songs'],['khunglong','Khủng long','#2f9a3b','Dinosaurs'],['convat','Con vật','#7fd4ff','Animals'],['tau','Tàu hỏa','#7bcf6b','Trains'],['hoc','Bé học','#5a55e0','Learning'],['noel','Noel và Tết','#d32f45','Christmas']];
 /* every word on the page, in both languages */
 const TX={
-vi:{lock:'Góc bố mẹ: nhấn giữ 2 giây',go:'Xem xe ngay',cats:'Các mục video',home:'Về trang đầu',tv:'Đang xem video',back:'Quay lại',prev:'Video trước',next:'Video tiếp theo',pp:'Phát hoặc dừng',big:'Phóng to',small:'Thu nhỏ',again:'Nghe lại',lai:'Xem lại',
+vi:{gear:'Góc bố mẹ: nhấn giữ 2 giây',lock:'Khóa màn hình',unlock:'Nhấn giữ 3 giây để mở khóa',tgear:'Bố mẹ nhấn giữ 2 giây',tunlock:'Đang khóa. Nhấn giữ 3 giây để mở',tlock:'Đã khóa',topen:'Đã mở khóa',see:'Xem cách làm',
+ phh:'Khóa hẳn điện thoại',php:'Bíp Bíp đã khóa các nút trong trang. Để bé không vuốt ra app khác, hãy bật thêm khóa có sẵn của điện thoại.',phx:'Đã hiểu',ph1:'Bật một lần',ph2:'Mỗi lần đưa máy cho bé',ph3:'Khi muốn thoát',
+ ios:[['Mở Cài đặt, vào Trợ năng, chọn Truy cập được hướng dẫn rồi bật lên.','Vào Cài đặt mật mã và đặt một mật mã bé không biết.'],['Mở Bíp Bíp.','Bấm nhanh nút sườn 3 lần. Máy có nút Home thì bấm nút Home 3 lần.','Chọn Bắt đầu.'],['Bấm nhanh 3 lần nữa rồi nhập mật mã.']],
+ and:[['Mở Cài đặt, vào Bảo mật, tìm Ghim ứng dụng rồi bật lên. Trên Samsung: Bảo mật và quyền riêng tư, rồi Cài đặt bảo mật khác.','Bật thêm mục hỏi mã PIN trước khi bỏ ghim.'],['Mở Bíp Bíp.','Mở màn hình các ứng dụng gần đây.','Chạm biểu tượng phía trên Bíp Bíp rồi chọn Ghim.'],['Vuốt lên và giữ, hoặc giữ nút Quay lại và Gần đây, rồi nhập mã PIN.']],go:'Xem xe ngay',cats:'Các mục video',home:'Về trang đầu',tv:'Đang xem video',back:'Quay lại',prev:'Video trước',next:'Video tiếp theo',pp:'Phát hoặc dừng',big:'Phóng to',small:'Thu nhỏ',again:'Nghe lại',lai:'Xem lại',
  net:'Mất mạng rồi. Nhờ bố mẹ xem giúp nhé!',err:'Chưa xem được. Nhờ bố mẹ giúp nhé!',over:'Hết giờ xem rồi! Mình cho mắt nghỉ nhé.',
  pa:'Góc bố mẹ',done:'Xong',time:'Thời gian xem mỗi ngày',used:'Số phút đã xem hôm nay: ',reset:'Tính lại từ 0',addh:'Thêm video YouTube',url:'Dán link YouTube vào đây',name:'Tên video',pick:'Chọn mục',addb:'Thêm video',shows:'Mục hiện trên trang đầu',local:'Các cài đặt này chỉ lưu trên máy đang dùng.',
  lim:['15 phút','30 phút','45 phút','1 tiếng','Không giới hạn'],del:'Xóa',hide:'Ẩn đi',un:'Hiện lại',recent:'Bé vừa xem',hidden:'Video đang ẩn',bad:'Link chưa đúng. Hãy chép link từ nút Chia sẻ trên YouTube.',dup:'Video này đã có rồi.',ok:'Đã thêm vào mục ',nov:'Video mới',file:'Trang này cần được đưa lên mạng thì video mới chạy.'},
-en:{lock:'Parents: press and hold for 2 seconds',go:'Watch cars now',cats:'Video categories',home:'Home',tv:'Watching a video',back:'Go back',prev:'Previous video',next:'Next video',pp:'Play or pause',big:'Big',small:'Small',again:'Hear it again',lai:'Watch again',
+en:{gear:'Parents: press and hold for 2 seconds',lock:'Lock the screen',unlock:'Press and hold for 3 seconds to unlock',tgear:'Parents: press and hold for 2 seconds',tunlock:'Locked. Press and hold for 3 seconds',tlock:'Locked',topen:'Unlocked',see:'Show me how',
+ phh:'Lock the whole phone',php:"Bíp Bíp has locked the buttons on this page. To stop swiping out to other apps, also turn on the phone's own app lock.",phx:'Got it',ph1:'Set up once',ph2:'Each time you hand over the phone',ph3:'To get out',
+ ios:[['Open Settings, then Accessibility, then Guided Access, and turn it on.','Open Passcode Settings and set a passcode your child does not know.'],['Open Bíp Bíp.','Triple-click the side button. On a phone with a Home button, triple-click the Home button.','Tap Start.'],['Triple-click again and enter the passcode.']],
+ and:[['Open Settings, then Security, find App pinning and turn it on. On Samsung: Security and privacy, then More security settings.','Also turn on asking for your PIN before unpinning.'],['Open Bíp Bíp.','Open the recent apps screen.','Tap the icon above Bíp Bíp and choose Pin.'],['Swipe up and hold, or hold Back and Recents together, then enter your PIN.']],go:'Watch cars now',cats:'Video categories',home:'Home',tv:'Watching a video',back:'Go back',prev:'Previous video',next:'Next video',pp:'Play or pause',big:'Big',small:'Small',again:'Hear it again',lai:'Watch again',
  net:'No internet. Ask a grown-up to help!',err:"This won't play. Ask a grown-up to help!",over:"Time's up! Let's rest our eyes.",
  pa:'Parents',done:'Done',time:'Watching time each day',used:'Minutes watched today: ',reset:'Start again from 0',addh:'Add a YouTube video',url:'Paste a YouTube link here',name:'Video name',pick:'Choose a category',addb:'Add video',shows:'Categories on the home page',local:'These settings are saved on this device only.',
  lim:['15 minutes','30 minutes','45 minutes','1 hour','No limit'],del:'Remove',hide:'Hide',un:'Show again',recent:'Just watched',hidden:'Hidden videos',bad:'That link is not right. Copy it from the Share button on YouTube.',dup:'This video is already here.',ok:'Added to ',nov:'New video',file:'Put this site online first, then the videos will play.'}};
@@ -230,7 +266,7 @@ const INK=new Set(['avengers','brainrot','meo','convat','tau']);
 
 /* saved on this device only */
 const KEY='bipbip1', today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-let S={lang:'vi',limit:0,day:today(),used:0,mine:[],hide:[],off:[],seen:[]};
+let S={lang:'vi',lock:'',tip:0,limit:0,day:today(),used:0,mine:[],hide:[],off:[],seen:[]};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 if(!TX[S.lang])S.lang='vi';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -269,7 +305,7 @@ function say(txt){
 function drawHome(){$('tiles').innerHTML=cats().map(([k,n,c])=>`<button class="tile" data-c="${k}" style="--c:${c}"><span>${use('i-'+k)}</span><b>${n}</b></button>`).join('')}
 let cur=null,y0=0;
 function drawCat(k){
-  const c=cats().find(c=>c[0]===k); if(!c){location.hash='';return}
+  const c=cats().find(c=>c[0]===k); if(!c){goto('');return}
   cur=k; $('cat').style.setProperty('--c',c[2]); $('cat').classList.toggle('ink',INK.has(k)||k==='lai'); $('cname').textContent=c[1];
   $('strip').innerHTML=cats().map(([i,n,h])=>`<button data-c="${i}" aria-label="${n}" style="--c:${h}" ${i===k?'aria-current="true"':''}>${use('i-'+i)}</button>`).join('');
   $('grid').innerHTML=vids(k).map(card).join('');
@@ -286,11 +322,14 @@ function words(){
 function setLang(l){
   if(l===S.lang)return; S.lang=l; save(); useLang(); words(); list=[];
   if(frame){frame.remove();frame=null;pl=null;ready=false}
-  if(shown){if(cats().some(c=>c[0]===shown)){drawCat(shown);say($('cname').textContent)}else location.hash=''}else{drawHome();say(l==='en'?'English':'Tiếng Việt')}
+  if(shown){if(cats().some(c=>c[0]===shown)){drawCat(shown);say($('cname').textContent)}else goto('')}else{drawHome();say(l==='en'?'English':'Tiếng Việt')}
 }
 /* the address decides the screen, so the phone's Back button works */
+let here='';
+function goto(h,swap){if(S.lock||swap){history.replaceState(null,'',h?'#'+h:location.pathname+location.search);route()}else location.hash=h}
 let shown='';
 function route(){
+  here=location.hash;
   const h=location.hash.slice(1),[k,id]=h.split('/');
   if(id&&byId[id]){ if(!list.length){list=shuffleCars();} open(id); return }
   shut();
@@ -298,7 +337,7 @@ function route(){
   else { drawHome();$('cat').hidden=true;$('home').hidden=false;if(shown)scrollTo(0,y0) }
   shown=k==='xem'?'':k||'';
 }
-const toCat=k=>{if(!shown)y0=scrollY;say(cats().find(c=>c[0]===k)[1]);if(shown)history.replaceState(null,'','#'+k),route();else location.hash=k};
+const toCat=k=>{if(!shown)y0=scrollY;say(cats().find(c=>c[0]===k)[1]);goto(k,shown)};
 
 /* player */
 let list=[],at=0,pl=null,ready=false,frame=null,playing=false,again=0,errs=0,watch=null,want='';
@@ -356,13 +395,13 @@ function shut(){
   if(ready)send('stopVideo');else if(frame){frame.remove();frame=null;pl=null}
   playing=false;icon(); if(big())zoom(false);
 }
-const go=v=>history.replaceState(null,'','#'+(cur&&shown?cur:'xem')+'/'+v.id);
+const go=v=>{history.replaceState(null,'','#'+(cur&&shown?cur:'xem')+'/'+v.id);here=location.hash};
 function step(d){ if(list.length<2&&d){send('seekTo',0,true);send('playVideo');return}
   let n=at,t=0;do{n=(n+d+list.length)%list.length;t++}while(bad.has(list[n].id)&&t<list.length); const v=list[n];go(v);open(v.id)}
 const over=()=>{roll();return S.limit>0&&S.used>=S.limit*60};
 function stopTime(){playing=false;icon();send('pauseVideo');if(!ready&&frame){frame.remove();frame=null;pl=null}message('i-meo',t('over'))}
 function tick(){if(!playing)return;roll();S.used+=5;save();if(over())stopTime()}
-function play(id,l){list=l;location.hash=(shown||'xem')+'/'+id}
+function play(id,l){list=l;goto((shown||'xem')+'/'+id)}
 
 document.addEventListener('click',e=>{
   const l=e.target.closest('[data-lang]'),c=e.target.closest('[data-c]'),v=e.target.closest('[data-v]');
@@ -372,8 +411,10 @@ document.addEventListener('click',e=>{
 });
 $('go').onclick=()=>{y0=scrollY;const l=shuffleCars();if(l.length)play(l[0].id,l)};
 $('sayb').onclick=()=>say($('cname').textContent);
-$('back').onclick=()=>{location.hash=''};
-$('close').onclick=()=>{location.hash=shown||''};
+$('back').onclick=()=>goto('');
+/* back goes to the category: the one he came from, or this video's own if he started from the big car */
+$('close').onclick=()=>{const v=list[at],ks=cats().map(c=>c[0]),k=[shown,v&&v.k].find(k=>ks.includes(k))||'';goto(k,true)};
+$('tohome').onclick=()=>goto('');
 $('prev').onclick=()=>step(-1); $('nxt').onclick=()=>step(1);
 $('pp').onclick=()=>{if(over())return;$('msg').hidden=true;send(playing?'pauseVideo':'playVideo')};
 /* phóng to. YouTube's frame hides mouse moves from this page, so while the buttons are hidden
@@ -382,32 +423,77 @@ $('pp').onclick=()=>{if(over())return;$('msg').hidden=true;send(playing?'pauseVi
 const T=$('tv'), big=()=>T.classList.contains('max'); let zt=0,p0=null;
 function wake(){if(!big())return;T.classList.add('ctl');$('shield').hidden=true;clearTimeout(zt);zt=setTimeout(doze,2500)}
 function doze(){
-  if(!playing||!$('msg').hidden||(matchMedia('(hover:hover)').matches&&T.querySelector('.cc button:hover'))){zt=setTimeout(doze,600);return}
+  if(!playing||!$('msg').hidden||T.querySelector('.hold.on')||(matchMedia('(hover:hover)').matches&&T.querySelector('.cc button:hover'))){zt=setTimeout(doze,600);return}
   p0=null;$('shield').hidden=false;zt=setTimeout(()=>T.classList.remove('ctl'),500);
 }
 $('shield').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(!p0){p0=[e.screenX,e.screenY];return}if(Math.hypot(e.screenX-p0[0],e.screenY-p0[1])>3)wake()});
 $('shield').addEventListener('click',wake);
 T.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.target!==$('shield'))wake()});
+for(const c of ['.cc','.tt'])T.querySelector(c).addEventListener('pointerdown',wake);
 T.querySelector('.cc').addEventListener('click',wake);
 function turn(){if(!document.fullscreenElement)return;try{screen.orientation.lock($('stage').classList.contains('v')?'portrait':'landscape').catch(()=>{})}catch(e){}}
 function zoom(on){
   T.classList.toggle('max',on);$('full').querySelector('use').setAttribute('href',on?'#b-small':'#b-full');{const l=$('full').querySelector('span');l.dataset.t=on?'small':'big';l.textContent=t(l.dataset.t)}
-  if(on){wake();try{const p=T.requestFullscreen&&T.requestFullscreen({navigationUI:'hide'});if(p)p.then(()=>big()?turn():document.exitFullscreen()).catch(()=>{})}catch(e){}}
-  else{clearTimeout(zt);T.classList.remove('ctl');$('shield').hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+  if(on){wake();try{const p=T.requestFullscreen&&T.requestFullscreen({navigationUI:'hide'});if(p)p.then(()=>big()?turn():T===document.fullscreenElement&&document.exitFullscreen()).catch(()=>{})}catch(e){}}
+  else{clearTimeout(zt);T.classList.remove('ctl');$('shield').hidden=true;try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement===T)document.exitFullscreen().catch(()=>{})}
 }
 $('full').onclick=()=>zoom(!big());
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&big())zoom(false)});
-addEventListener('keydown',e=>{if($('tv').hidden||$('pa').open)return;wake();
-  if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Escape'){if(big())zoom(false);else $('close').click()}else if(e.key==='f')zoom(!big());
+addEventListener('keydown',e=>{if($('tv').hidden||$('pa').open||$('ph').open)return;wake();
+  if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Escape'){if(big())zoom(false);else if(S.lock!=='tv')$('close').click()}else if(e.key==='f')zoom(!big());
   else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('pp').click()}});
 addEventListener('contextmenu',e=>{if(!e.target.closest('#pa'))e.preventDefault()});
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{if(location.hash!==here)route()});
 
-/* parents' corner: press and hold for 2 seconds */
-let ht=null; const L=$('lock');
-const down=()=>{if(ht)return;L.classList.add('on');ht=setTimeout(()=>{up();drawPa();$('pa').showModal()},1900)}, up=()=>{clearTimeout(ht);ht=null;L.classList.remove('on')};
-L.addEventListener('pointerdown',down);for(const x of['pointerup','pointerleave','pointercancel','blur'])L.addEventListener(x,up);
-L.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();down()}});L.addEventListener('keyup',up);
+/* short message on top of everything */
+let tt=0; function toast(k){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status')}
+  (T.hidden?document.body:T).append(e);e.textContent=t(k);clearTimeout(tt);tt=setTimeout(()=>e.remove(),2200)}
+/* press and hold: a short tap only shows how */
+function hold(el,ms,can,done,tap){
+  let h=0,ate=false;
+  const up=()=>{clearTimeout(h);h=0;el.classList.remove('on')}, down=()=>{if(h||!can())return;el.classList.add('on');h=setTimeout(()=>{ate=true;up();done()},ms)};
+  el.addEventListener('pointerdown',()=>{ate=false;down()});for(const x of['pointerup','pointerleave','pointercancel','blur'])el.addEventListener(x,up);
+  el.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();e.stopPropagation();if(!e.repeat){ate=false;down()}});
+  el.addEventListener('keyup',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();up();if(ate)ate=false;else tap()});
+  el.addEventListener('click',()=>{if(ate){ate=false;return}tap()});
+}
+hold($('gear'),1900,()=>true,()=>{drawPa();$('pa').showModal()},()=>toast('tgear'));
+
+/* the lock: he stays where it was pressed. On a video: that video and the next ones. In a category: that category. At home: the whole site.
+   The page can block its own buttons, Back, Esc and closing the tab; only the phone itself can block its home gesture, so the first lock shows how. */
+const D=document.documentElement;
+function lockLook(){
+  D.className=S.lock?'locked l-'+S.lock:'';
+  for(const e of document.querySelectorAll('[data-lk]')){e.querySelector('use').setAttribute('href',S.lock?'#b-lock':'#b-open');e.dataset.a=S.lock?'unlock':'lock';e.setAttribute('aria-label',t(e.dataset.a))}
+}
+async function fill(){ // full screen again if he got out of it
+  try{if(S.lock&&!document.fullscreenElement&&D.requestFullscreen)await D.requestFullscreen({navigationUI:'hide'});if(S.lock&&navigator.keyboard&&navigator.keyboard.lock)await navigator.keyboard.lock()}catch(e){}
+}
+function lock(){
+  S.lock=!T.hidden?'tv':shown?'cat':'home'; save(); lockLook(); fill();
+  history.pushState(null,'',location.href); toast('tlock');
+  if(!S.tip&&matchMedia('(pointer:coarse)').matches){S.tip=1;save();phone()}
+}
+function unlock(){
+  S.lock=''; save(); lockLook(); toast('topen');
+  try{navigator.keyboard.unlock()}catch(e){}
+  if(document.fullscreenElement===D)document.exitFullscreen().catch(()=>{});
+}
+for(const e of document.querySelectorAll('[data-lk]'))hold(e,2900,()=>!!S.lock,unlock,()=>S.lock?toast('tunlock'):lock());
+addEventListener('popstate',()=>{if(S.lock)history.pushState(null,'',here||location.pathname+location.search)});
+addEventListener('beforeunload',e=>{if(S.lock){e.preventDefault();e.returnValue=''}});
+addEventListener('click',e=>{if(S.lock&&!big()&&!e.target.closest('#full,[data-lk],dialog'))fill()});
+addEventListener('keydown',e=>{if(S.lock&&(e.ctrlKey||e.metaKey||e.altKey||/^F\d/.test(e.key)))e.preventDefault()},true);
+
+/* how to lock the phone itself */
+let phk=/android/i.test(navigator.userAgent)?'and':'ios';
+function phone(){
+  for(const b of document.querySelectorAll('[data-ph]'))b.setAttribute('aria-pressed',b.dataset.ph===phk);
+  $('phs').innerHTML=t(phk).map((l,i)=>`<h3>${t('ph'+(i+1))}</h3><ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol>`).join('');
+  if(!$('ph').open)$('ph').showModal();
+}
+$('ph').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b){phk=b.dataset.ph;phone()}});
+$('phx').onclick=()=>$('ph').close(); $('phb').onclick=phone;
 const row=(v,b,a)=>`<div class="row"><span>${esc(v.t)}</span><button class="btn" data-${a}="${esc(v.id)}">${b}</button></div>`;
 function drawPa(){
   roll();
@@ -441,7 +527,8 @@ $('pax').onclick=()=>$('pa').close();
 $('pa').addEventListener('close',drawHome);
 
 if(location.protocol==='file:'){$('note').hidden=false;$('note').textContent=t('file')}
-words(); route();
+words(); lockLook(); route();
+if(S.lock)history.pushState(null,'',location.href);
 }
 </script>
 </body>
