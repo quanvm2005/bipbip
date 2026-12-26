@@ -331,7 +331,11 @@ let shown='';
 function route(){
   here=location.hash;
   const h=location.hash.slice(1),[k,id]=h.split('/');
-  if(id&&byId[id]){ if(!list.length){list=shuffleCars();} open(id); return }
+  if(id&&byId[id]){
+    if(!list.length){ /* opened by a refresh or a link: carry on inside the same category */
+      if(cats().some(c=>c[0]===k)){drawCat(k);shown=k;$('home').hidden=true;$('cat').hidden=false;list=vids(k)}else list=shuffleCars();
+    }
+    open(id); return }
   shut();
   if(k&&k!=='xem'){ if(shown!==k||k==='lai'){drawCat(k);scrollTo(0,0)} $('home').hidden=true;$('cat').hidden=false }
   else { drawHome();$('cat').hidden=true;$('home').hidden=false;if(shown)scrollTo(0,y0) }
